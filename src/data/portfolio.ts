@@ -68,11 +68,14 @@ export const projects: Project[] = [
   },
   {
     title: 'Customer Shopping Behaviour',
-    status: 'In Progress',
-    summary:
-      'Cleaning and exploring customer purchase data to study purchase patterns and customer segments.',
+    status: 'Completed',
+   summary: `• Cleaned, validated, and transformed 3,900 transaction records (18 fields) using Pandas, fixing missing and inconsistent values to create a reporting-ready dataset.
+• Segmented customers into New, Returning, and Loyal tiers using SQL; 80% (3,116 of 3,900) were Loyal.
+• Analyzed revenue by category, age group, and subscription status; discovered that non-subscribers generated 73% ($170K of $233K) of total revenue, highlighting an important business insight.
+• Developed an interactive Power BI dashboard to monitor key performance indicators (KPIs).
+• Prepared a structured report presenting five data-driven recommendations in clear, concise language for non-technical stakeholders.`,
     problem:
-      'Identify meaningful customer behaviour patterns and the factors associated with purchases.',
+  'Analyze customer purchasing behavior to identify patterns and factors influencing repeat purchases, customer loyalty, and buying decisions across different customer segments, product categories, and shopping preferences.',
     work: [
       'Data cleaning and validation',
       'Exploratory analysis',
@@ -81,7 +84,7 @@ export const projects: Project[] = [
     ],
     tools: ['Python', 'SQL', 'Excel'],
     outcome: 'No verified metrics are published until the source analysis is reviewed.',
-    repoUrl: null,
+    repoUrl: 'https://github.com/Vivek-kumar-027/customer-trends-data-analysis-SQL-Python-PowerBI',
     demoUrl: null,
   },
   {
