@@ -15,10 +15,10 @@ export interface Project {
 export const profile = {
   name: 'Vivek Kumar',
   initials: 'VK',
-  role: 'Data Analyst / Business Analyst / Mis Executive / Any Related Field',
+  role: 'Data Analyst / Business Analyst / MIS Executive',
   headline: 'Data Analyst | SQL • Python • Power BI • Business Insights • EDA • ETL',
   introduction:
-    'I have hands-on knowledge of SQL, Python, Advanced Excel, and Power BI, along with Generative AI. I have worked on practical data analytics projects involving data cleaning, EDA, and dashboard development. I'm a quick learner and looking for an opportunity to apply my skills, gain industry experience, and grow professionally., Excel and Power BI, and I am building hands-on projects around customer behaviour, e-commerce analytics and business problem-solving.',
+    "I have hands-on knowledge of SQL, Python, Advanced Excel, and Power BI, along with Generative AI. I have worked on practical data analytics projects involving data cleaning, EDA, and dashboard development. I'm a quick learner looking for an opportunity to apply my skills, gain industry experience, and grow professionally.",
   email: 'vivekkumar62041812@gmail.com',
   linkedin: 'https://www.linkedin.com/in/vivek-kumar-263636235/',
   github: 'https://github.com/Vivek-kumar-027',
