@@ -1,7 +1,6 @@
 import { lazy, Suspense, useEffect, useState } from 'react'
 import { ArrowRight, Download, Github, Linkedin, Mail, Menu, X } from 'lucide-react'
 import { education, profile, projects, skillGroups } from './data/portfolio'
-import SceneFallback from './scenes/SceneFallback'
 
 const HeroScene = lazy(() => import('./scenes/HeroScene'))
 
@@ -99,13 +98,26 @@ function Hero() {
           </div>
         </div>
         <div className="hero-visual" aria-label="Abstract analytics dashboard illustration">
+          <div className="visual-ring ring-one" aria-hidden="true" />
+          <div className="visual-ring ring-two" aria-hidden="true" />
+          <div className="profile-3d-card">
+            <div className="profile-photo-frame">
+              <img src="/assets/tcs_profile.jpg" alt="Vivek Kumar" />
+              <span className="profile-status"><span /> Open to work</span>
+            </div>
+            <div className="profile-card-meta">
+              <div>
+                <strong>Vivek Kumar</strong>
+                <span>Data &amp; BI Analyst</span>
+              </div>
+              <span className="profile-card-code">VK</span>
+            </div>
+          </div>
           {canRender3D ? (
-            <Suspense fallback={<SceneFallback />}>
+            <Suspense fallback={null}>
               <HeroScene />
             </Suspense>
-          ) : (
-            <SceneFallback />
-          )}
+          ) : null}
         </div>
       </div>
     </section>
