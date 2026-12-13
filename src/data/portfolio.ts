@@ -106,6 +106,24 @@ export const projects: Project[] = [
     repoUrl: null,
     demoUrl: null,
   },
+  {
+    title: 'CampusResolve – Full-Stack Grievance Redressal Platform',
+    status: 'In Progress',
+    summary: 'Built and deployed a web-based grievance management platform at Techno India University. Designed MongoDB data models supporting a 6-stage ticket lifecycle, routing across 6 departments, progress dashboards, and 1–5 star feedback. Created requirement documentation and spec.md to guide development and KPI tracking.',
+    problem:
+      'Traditional college grievance management often involves manual processes, making complaint submission, tracking, and department coordination difficult. Students lack transparency into complaint status, while administrators face challenges monitoring resolution progress and measuring service quality.',
+    
+    work: [
+      'Stakeholder requirement analysis and documentation',
+      'MongoDB data modeling and ticket lifecycle design',
+      'Department-wise ticket tracking and KPI dashboard development',
+    ],
+
+    tools: ['MERN Stack'],
+    outcome: 'Digitized grievance management, improved complaint tracking and transparency, and enabled KPI-based monitoring of resolution performance across 6 departments.',
+    repoUrl: null,
+    demoUrl: 'https://campus-resolve-krt0.onrender.com/',
+  },
 ]
 
 export const education = [
