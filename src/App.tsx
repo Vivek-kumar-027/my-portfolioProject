@@ -1,4 +1,5 @@
 import { lazy, Suspense, useEffect, useState } from 'react'
+import { motion } from 'framer-motion'
 import { ArrowRight, Download, Github, Linkedin, Mail, Menu, X } from 'lucide-react'
 import { education, profile, projects, skillGroups } from './data/portfolio'
 
@@ -61,11 +62,17 @@ function Navbar() {
 
 function SectionHeading({ eyebrow, title, text }: { eyebrow: string; title: string; text?: string }) {
   return (
-    <div className="section-heading">
+    <motion.div
+      className="section-heading"
+      initial={{ opacity: 0, y: 24 }}
+      whileInView={{ opacity: 1, y: 0 }}
+      viewport={{ once: true, amount: 0.35 }}
+      transition={{ duration: 0.65, ease: [0.22, 1, 0.36, 1] }}
+    >
       <p className="eyebrow">{eyebrow}</p>
       <h2>{title}</h2>
       {text && <p className="section-intro">{text}</p>}
-    </div>
+    </motion.div>
   )
 }
 
@@ -84,12 +91,18 @@ function Hero() {
 
   return (
     <section id="top" className="hero section-pad">
+      <div className="hero-aurora" aria-hidden="true" />
       <div className="hero-grid site-container">
         <div className="hero-copy">
           <p className="availability"><span /> Available for entry-level analytics roles</p>
           <h1>Hi, I’m <span>{profile.name}</span></h1>
           <p className="hero-role">{profile.headline}</p>
           <p className="hero-introduction">{profile.introduction}</p>
+          <div className="hero-proof" aria-label="Professional focus">
+            <div><strong>Data</strong><span>Driven insights</span></div>
+            <div><strong>BI</strong><span>Decision dashboards</span></div>
+            <div><strong>SQL</strong><span>Reliable analysis</span></div>
+          </div>
           <div className="hero-actions">
             <a className="button" href="#projects">View Projects <ArrowRight size={17} /></a>
             <a className="button button-secondary" href={profile.resumeUrl} download>
@@ -97,7 +110,21 @@ function Hero() {
             </a>
           </div>
         </div>
-        <div className="hero-visual" aria-label="Abstract analytics dashboard illustration">
+        <div
+          className="hero-visual"
+          aria-label="Vivek Kumar profile and abstract analytics dashboard illustration"
+          onMouseMove={(event) => {
+            const bounds = event.currentTarget.getBoundingClientRect()
+            const x = (event.clientX - bounds.left) / bounds.width - 0.5
+            const y = (event.clientY - bounds.top) / bounds.height - 0.5
+            event.currentTarget.style.setProperty('--card-x', `${x * 9}deg`)
+            event.currentTarget.style.setProperty('--card-y', `${y * -7}deg`)
+          }}
+          onMouseLeave={(event) => {
+            event.currentTarget.style.removeProperty('--card-x')
+            event.currentTarget.style.removeProperty('--card-y')
+          }}
+        >
           <div className="visual-ring ring-one" aria-hidden="true" />
           <div className="visual-ring ring-two" aria-hidden="true" />
           <div className="profile-3d-card">
@@ -156,13 +183,20 @@ function Skills() {
         <SectionHeading eyebrow="Capabilities" title="My analytics toolkit" text="Tools grouped around how I work—from understanding data to communicating decisions." />
         <div className="skills-grid">
           {skillGroups.map((group, index) => (
-            <article className="skill-card" key={group.title}>
+            <motion.article
+              className="skill-card"
+              key={group.title}
+              initial={{ opacity: 0, y: 28, rotateX: 8 }}
+              whileInView={{ opacity: 1, y: 0, rotateX: 0 }}
+              viewport={{ once: true, amount: 0.25 }}
+              transition={{ duration: 0.55, delay: index * 0.07 }}
+            >
               <span className="skill-number">{String(index + 1).padStart(2, '0')}</span>
               <h3>{group.title}</h3>
               <ul>
                 {group.items.map((item) => <li key={item}>{item}</li>)}
               </ul>
-            </article>
+            </motion.article>
           ))}
         </div>
       </div>
@@ -176,8 +210,20 @@ function ProjectsSection() {
       <div className="site-container">
         <SectionHeading eyebrow="Selected work" title="Analytics projects" text="Project summaries will remain honest placeholders until evidence and verified findings are supplied." />
         <div className="projects-grid">
-          {projects.map((project) => (
-            <article className="project-card" key={project.title}>
+          {projects.map((project, index) => (
+            <motion.article
+              className="project-card"
+              key={project.title}
+              initial={{ opacity: 0, y: 34 }}
+              whileInView={{ opacity: 1, y: 0 }}
+              viewport={{ once: true, amount: 0.2 }}
+              transition={{ duration: 0.65, delay: index * 0.1 }}
+            >
+              <div className="project-visual" aria-hidden="true">
+                <span className="project-orbit orbit-a" />
+                <span className="project-orbit orbit-b" />
+                <span className="project-number">{String(index + 1).padStart(2, '0')}</span>
+              </div>
               <div className="project-card-top">
                 <span className={`status status-${project.status.toLowerCase().replace(' ', '-')}`}>
                   {project.status}
@@ -199,7 +245,7 @@ function ProjectsSection() {
                 {project.repoUrl ? <a href={project.repoUrl} target="_blank" rel="noreferrer">View repository <ArrowRight size={15} /></a> : <span>Repository link pending</span>}
                 {project.demoUrl ? <a href={project.demoUrl} target="_blank" rel="noreferrer">View demo <ArrowRight size={15} /></a> : null}
               </div>
-            </article>
+            </motion.article>
           ))}
         </div>
       </div>
@@ -261,8 +307,23 @@ function Footer() {
 }
 
 export default function App() {
+  useEffect(() => {
+    const reducedMotion = window.matchMedia?.('(prefers-reduced-motion: reduce)').matches ?? false
+    if (reducedMotion) return
+
+    const moveGlow = (event: PointerEvent) => {
+      document.documentElement.style.setProperty('--pointer-x', `${event.clientX}px`)
+      document.documentElement.style.setProperty('--pointer-y', `${event.clientY}px`)
+    }
+
+    window.addEventListener('pointermove', moveGlow, { passive: true })
+    return () => window.removeEventListener('pointermove', moveGlow)
+  }, [])
+
   return (
     <>
+      <div className="cursor-glow" aria-hidden="true" />
+      <div className="page-grid" aria-hidden="true" />
       <Navbar />
       <main>
         <Hero />
