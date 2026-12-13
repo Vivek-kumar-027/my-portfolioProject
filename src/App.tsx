@@ -207,7 +207,7 @@ function Skills() {
 function ProjectsSection() {
   return (
     <section id="projects" className="section-pad">
-      <div className="site-container">
+      <div className="site-container projects-container">
         <SectionHeading eyebrow="Selected work" title="Analytics projects" text="Project summaries will remain honest placeholders until evidence and verified findings are supplied." />
         <div className="projects-grid">
           {projects.map((project, index) => (
@@ -219,44 +219,19 @@ function ProjectsSection() {
               viewport={{ once: true, amount: 0.2 }}
               transition={{ duration: 0.65, delay: index * 0.1 }}
             >
-              <div className={`project-visual${project.dashboardImage ? ' project-visual-image' : ''}`}>
-                {project.dashboardImage ? (
-                  <>
-                    <img
-                      src={project.dashboardImage}
-                      alt={`${project.title} dashboard preview`}
-                      loading="lazy"
-                    />
-                    <span className="dashboard-preview-label">Dashboard Preview</span>
-                  </>
-                ) : (
-                  <>
-                    <span className="project-orbit orbit-a" aria-hidden="true" />
-                    <span className="project-orbit orbit-b" aria-hidden="true" />
-                    <span className="project-number" aria-hidden="true">{String(index + 1).padStart(2, '0')}</span>
-                  </>
-                )}
-              </div>
-              <div className="project-card-top">
-                <span className={`status status-${project.status.toLowerCase().replace(' ', '-')}`}>
-                  {project.status}
-                </span>
-              </div>
               <h3>{project.title}</h3>
+              <div className="tool-list" aria-label="Tech stack">
+                {project.techStack.map((tool) => <span key={tool}>{tool}</span>)}
+              </div>
               <p className="project-summary">{project.summary}</p>
               <div className="project-block">
-                <span>Business problem</span>
+                <span>Problem statement</span>
                 <p>{project.problem}</p>
               </div>
-              <div className="project-block">
-                <span>Work in scope</span>
-                <ul>{project.work.map((item) => <li key={item}>{item}</li>)}</ul>
-              </div>
-              <div className="tool-list">{project.tools.map((tool) => <span key={tool}>{tool}</span>)}</div>
-              <p className="project-outcome"><strong>Outcome:</strong> {project.outcome}</p>
               <div className="project-links">
-                {project.repoUrl ? <a href={project.repoUrl} target="_blank" rel="noreferrer">View repository <ArrowRight size={15} /></a> : <span>Repository link pending</span>}
-                {project.demoUrl ? <a href={project.demoUrl} target="_blank" rel="noreferrer">View demo <ArrowRight size={15} /></a> : null}
+                {project.repoUrl && <a href={project.repoUrl} target="_blank" rel="noreferrer">GitHub <ArrowRight size={15} /></a>}
+                {project.liveUrl && <a href={project.liveUrl} target="_blank" rel="noreferrer">Live <ArrowRight size={15} /></a>}
+                {project.demoUrl && <a href={project.demoUrl} target="_blank" rel="noreferrer">Demo <ArrowRight size={15} /></a>}
               </div>
             </motion.article>
           ))}

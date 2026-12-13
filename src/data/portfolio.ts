@@ -1,16 +1,11 @@
-export type ProjectStatus = 'Completed' | 'In Progress'
-
 export interface Project {
   title: string
-  status: ProjectStatus
   summary: string
   problem: string
-  work: string[]
-  tools: string[]
-  outcome: string
+  techStack: string[]
   repoUrl: string | null
+  liveUrl: string | null
   demoUrl: string | null
-  dashboardImage?: string
 }
 
 export const profile = {
@@ -52,77 +47,47 @@ export const skillGroups = [
 export const projects: Project[] = [
   {
     title: 'Olist E-commerce Analytics',
-    status: 'In Progress',
     summary:
       'Exploring order, customer, product, seller, payment and review data to understand e-commerce performance.',
     problem:
       'Understand how orders, delivery activity, customer behaviour and product categories contribute to e-commerce performance.',
-    work: [
-      'Working with multiple related e-commerce datasets',
-      'Preparing a data model and analysing order activity',
-      'Identifying candidate metrics for an interactive dashboard',
-    ],
-    tools: ['SQL', 'Python', 'Power BI'],
-    outcome: 'Verified findings and dashboard evidence will be added after the analysis is complete.',
+    techStack: ['SQL', 'Python', 'Power BI'],
     repoUrl: null,
+    liveUrl: null,
     demoUrl: null,
   },
   {
     title: 'Customer Shopping Behaviour',
-    status: 'Completed',
-   summary: `• Cleaned, validated, and transformed 3,900 transaction records (18 fields) using Pandas, fixing missing and inconsistent values to create a reporting-ready dataset.
-• Segmented customers into New, Returning, and Loyal tiers using SQL; 80% (3,116 of 3,900) were Loyal.
-• Analyzed revenue by category, age group, and subscription status; discovered that non-subscribers generated 73% ($170K of $233K) of total revenue, highlighting an important business insight.
-• Developed an interactive Power BI dashboard to monitor key performance indicators (KPIs).
-• Prepared a structured report presenting five data-driven recommendations in clear, concise language for non-technical stakeholders.`,
+    summary:
+      'Analyzed 3,900 customer transactions to identify loyalty, purchase patterns, revenue contribution, and category-level business insights.',
     problem:
-  'Analyze customer purchasing behavior to identify patterns and factors influencing repeat purchases, customer loyalty, and buying decisions across different customer segments, product categories, and shopping preferences.',
-    work: [
-      'Data cleaning and validation',
-      'Exploratory analysis',
-      'Customer segmentation questions',
-      'Business interpretation of analytical findings',
-    ],
-    tools: ['Python(pandas)', 'SQL', 'PowerBI','MYSQL'],
-    outcome: 'No verified metrics are published until the source analysis is reviewed.',
+      'Identify factors that influence repeat purchases, customer loyalty, and buying decisions across customer segments and product categories.',
+    techStack: ['Python', 'Pandas', 'SQL', 'MySQL', 'Power BI'],
     repoUrl: 'https://github.com/Vivek-kumar-027/customer-trends-data-analysis-SQL-Python-PowerBI',
+    liveUrl: null,
     demoUrl: null,
-    dashboardImage: '/assets/customer-dashboard.png',
   },
   {
     title: 'Blinkit Enterprise Analytics',
-    status: 'In Progress',
     summary:
       'A simulated enterprise analytics case for defining requirements, KPIs and reporting views.',
     problem:
       'Define a reporting model for operational and sales performance using clearly labelled simulated assumptions.',
-    work: [
-      'Stakeholder requirements and KPI definitions',
-      'Conceptual data model',
-      'Simulation setup and reporting analysis',
-    ],
-    tools: ['Excel', 'SQL', 'Power BI'],
-    outcome: 'Proxy metrics are clearly identified as simulated and are not presented as real business results.',
+    techStack: ['Excel', 'SQL', 'Power BI'],
     repoUrl: null,
+    liveUrl: null,
     demoUrl: null,
   },
   {
     title: 'CampusResolve – Full-Stack Grievance Redressal Platform',
-    status: 'In Progress',
-    summary: 'Built and deployed a web-based grievance management platform at Techno India University. Designed MongoDB data models supporting a 6-stage ticket lifecycle, routing across 6 departments, progress dashboards, and 1–5 star feedback. Created requirement documentation and spec.md to guide development and KPI tracking.',
+    summary:
+      'A web-based grievance management platform with department routing, ticket tracking, dashboards, and feedback.',
     problem:
-      'Traditional college grievance management often involves manual processes, making complaint submission, tracking, and department coordination difficult. Students lack transparency into complaint status, while administrators face challenges monitoring resolution progress and measuring service quality.',
-    
-    work: [
-      'Stakeholder requirement analysis and documentation',
-      'MongoDB data modeling and ticket lifecycle design',
-      'Department-wise ticket tracking and KPI dashboard development',
-    ],
-
-    tools: ['MERN Stack'],
-    outcome: 'Digitized grievance management, improved complaint tracking and transparency, and enabled KPI-based monitoring of resolution performance across 6 departments.',
+      'Manual grievance handling lacks transparency and makes ticket tracking, department coordination, and resolution monitoring difficult.',
+    techStack: ['MongoDB', 'Express', 'React', 'Node.js'],
     repoUrl: null,
-    demoUrl: 'https://campus-resolve-krt0.onrender.com/',
+    liveUrl: 'https://campus-resolve-krt0.onrender.com/',
+    demoUrl: null,
   },
 ]
 
@@ -130,6 +95,6 @@ export const education = [
   {
     period: '2023 – 2026',
     title: 'Bachelor of Computer Applications (BCA)',
-    place: 'completed in 2026',
+    place: 'completed in 2026 with CGPA of 7.48',
   },
 ]
