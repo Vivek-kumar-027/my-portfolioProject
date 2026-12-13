@@ -10,6 +10,7 @@ export interface Project {
   outcome: string
   repoUrl: string | null
   demoUrl: string | null
+  dashboardImage?: string
 }
 
 export const profile = {
@@ -82,10 +83,11 @@ export const projects: Project[] = [
       'Customer segmentation questions',
       'Business interpretation of analytical findings',
     ],
-    tools: ['Python', 'SQL', 'Excel'],
+    tools: ['Python(pandas)', 'SQL', 'PowerBI','MYSQL'],
     outcome: 'No verified metrics are published until the source analysis is reviewed.',
     repoUrl: 'https://github.com/Vivek-kumar-027/customer-trends-data-analysis-SQL-Python-PowerBI',
     demoUrl: null,
+    dashboardImage: '/assets/customer-dashboard.png',
   },
   {
     title: 'Blinkit Enterprise Analytics',

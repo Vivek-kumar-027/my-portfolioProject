@@ -219,10 +219,23 @@ function ProjectsSection() {
               viewport={{ once: true, amount: 0.2 }}
               transition={{ duration: 0.65, delay: index * 0.1 }}
             >
-              <div className="project-visual" aria-hidden="true">
-                <span className="project-orbit orbit-a" />
-                <span className="project-orbit orbit-b" />
-                <span className="project-number">{String(index + 1).padStart(2, '0')}</span>
+              <div className={`project-visual${project.dashboardImage ? ' project-visual-image' : ''}`}>
+                {project.dashboardImage ? (
+                  <>
+                    <img
+                      src={project.dashboardImage}
+                      alt={`${project.title} dashboard preview`}
+                      loading="lazy"
+                    />
+                    <span className="dashboard-preview-label">Dashboard Preview</span>
+                  </>
+                ) : (
+                  <>
+                    <span className="project-orbit orbit-a" aria-hidden="true" />
+                    <span className="project-orbit orbit-b" aria-hidden="true" />
+                    <span className="project-number" aria-hidden="true">{String(index + 1).padStart(2, '0')}</span>
+                  </>
+                )}
               </div>
               <div className="project-card-top">
                 <span className={`status status-${project.status.toLowerCase().replace(' ', '-')}`}>
