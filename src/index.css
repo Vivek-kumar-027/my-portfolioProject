@@ -4,6 +4,7 @@
 
 :root {
   font-family: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  --page-side-margin: 30px;
   color: #eef6ff;
   background: #07111f;
   font-synthesis: none;
@@ -50,7 +51,7 @@ body::before {
 a { color: inherit; text-decoration: none; }
 button, a { -webkit-tap-highlight-color: transparent; }
 :focus-visible { outline: 3px solid #41d7ff; outline-offset: 4px; }
-.site-container { width: min(1120px, calc(100% - 60px)); margin-inline: auto; }
+.site-container { width: calc(100% - (var(--page-side-margin) * 2)); max-width: none; margin-inline: auto; }
 .section-pad { padding: 88px 0; scroll-margin-top: 64px; }
 .section-alt { position: relative; background: linear-gradient(180deg,rgba(255,255,255,.018),rgba(65,215,255,.018)); border-block: 1px solid rgba(255,255,255,0.06); }
 
@@ -381,7 +382,7 @@ footer { border-top: 1px solid rgba(255,255,255,.07); }
 
 @media (max-width: 768px) {
   .cursor-glow { display: none; }
-  .site-container { width: min(calc(100% - 60px), 1120px); }
+  .site-container { width: calc(100% - (var(--page-side-margin) * 2)); max-width: none; }
   .section-pad { padding: 68px 0; }
   .hero { min-height: auto; padding-top: 118px; }
   .hero-grid { grid-template-columns: 1fr; gap: 24px; }

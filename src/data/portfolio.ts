@@ -46,19 +46,7 @@ export const skillGroups = [
 
 export const projects: Project[] = [
   {
-    title: 'Olist E-commerce Analytics',
-    summary: [
-      'Exploring order, customer, product, seller, payment and review data to understand e-commerce performance.',
-    ],
-    problem:
-      'Understand how orders, delivery activity, customer behaviour and product categories contribute to e-commerce performance.',
-    techStack: ['SQL', 'Python', 'Power BI'],
-    repoUrl: null,
-    liveUrl: null,
-    demoUrl: null,
-  },
-  {
-    title: 'Customer Shopping Behaviour',
+    title: 'Customer Shopping Behaviour Analysis',
     summary: [
       'Cleaned, validated and transformed 3,900 transaction records with 18 fields in Pandas, fixing missing and inconsistent values to build a reporting-ready dataset.',
       'Segmented customers into New, Returning and Loyal tiers with SQL; 80% (3,116 of 3,900) were Loyal.',
@@ -73,20 +61,9 @@ export const projects: Project[] = [
     liveUrl: null,
     demoUrl: null,
   },
+
   {
-    title: 'Blinkit Enterprise Analytics',
-    summary: [
-      'A simulated enterprise analytics case for defining requirements, KPIs and reporting views.',
-    ],
-    problem:
-      'Define a reporting model for operational and sales performance using clearly labelled simulated assumptions.',
-    techStack: ['Excel', 'SQL', 'Power BI'],
-    repoUrl: null,
-    liveUrl: null,
-    demoUrl: null,
-  },
-  {
-    title: 'CampusResolve – Full-Stack Grievance Redressal Platform',
+    title: 'CampusResolve – Full-Stack Grievance Redressal Platform(Final year project)',
     summary: [
       'Built and deployed a web platform at Techno India University that moved college grievance handling online for students and administrators.',
       'Designed the MongoDB data model for tickets, comments, audit logs and uploads with a six-stage ticket lifecycle and routing across six departments.',
@@ -100,6 +77,33 @@ export const projects: Project[] = [
     liveUrl: 'https://campus-resolve-krt0.onrender.com/',
     demoUrl: null,
   },
+
+  {
+    title: 'Olist E-commerce Analytics',
+    summary: [
+      'Exploring order, customer, product, seller, payment and review data to understand e-commerce performance.',
+    ],
+    problem:
+      'Understand how orders, delivery activity, customer behaviour and product categories contribute to e-commerce performance.',
+    techStack: ['SQL', 'Python', 'Power BI'],
+    repoUrl: null,
+    liveUrl: null,
+    demoUrl: null,
+  },
+  
+  {
+    title: 'Blinkit Enterprise Analytics',
+    summary: [
+      'A simulated enterprise analytics case for defining requirements, KPIs and reporting views.',
+    ],
+    problem:
+      'Define a reporting model for operational and sales performance using clearly labelled simulated assumptions.',
+    techStack: ['Excel', 'SQL', 'Power BI'],
+    repoUrl: null,
+    liveUrl: null,
+    demoUrl: null,
+  },
+ 
 ]
 
 export const education = [

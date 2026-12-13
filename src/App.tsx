@@ -208,7 +208,7 @@ function ProjectsSection() {
   return (
     <section id="projects" className="section-pad">
       <div className="site-container">
-        <SectionHeading eyebrow="Selected work" title="Analytics projects" text="Project summaries will remain honest placeholders until evidence and verified findings are supplied." />
+        <SectionHeading eyebrow="Selected work" title="Projects" />
         <div className="projects-grid">
           {projects.map((project, index) => (
             <motion.article
@@ -223,13 +223,13 @@ function ProjectsSection() {
               <div className="tool-list" aria-label="Tech stack">
                 {project.techStack.map((tool) => <span key={tool}>{tool}</span>)}
               </div>
-              <ul className="project-summary">
-                {project.summary.map((point) => <li key={point}>{point}</li>)}
-              </ul>
               <div className="project-block">
                 <span>Problem statement</span>
                 <p>{project.problem}</p>
               </div>
+              <ul className="project-summary">
+                {project.summary.map((point) => <li key={point}>{point}</li>)}
+              </ul>
               <div className="project-links">
                 {project.repoUrl && <a href={project.repoUrl} target="_blank" rel="noreferrer">GitHub <ArrowRight size={15} /></a>}
                 {project.liveUrl && <a href={project.liveUrl} target="_blank" rel="noreferrer">Live <ArrowRight size={15} /></a>}
