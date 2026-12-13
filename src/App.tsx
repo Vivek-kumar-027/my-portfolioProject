@@ -207,7 +207,7 @@ function Skills() {
 function ProjectsSection() {
   return (
     <section id="projects" className="section-pad">
-      <div className="site-container projects-container">
+      <div className="site-container">
         <SectionHeading eyebrow="Selected work" title="Analytics projects" text="Project summaries will remain honest placeholders until evidence and verified findings are supplied." />
         <div className="projects-grid">
           {projects.map((project, index) => (
