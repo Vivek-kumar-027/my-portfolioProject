@@ -223,7 +223,9 @@ function ProjectsSection() {
               <div className="tool-list" aria-label="Tech stack">
                 {project.techStack.map((tool) => <span key={tool}>{tool}</span>)}
               </div>
-              <p className="project-summary">{project.summary}</p>
+              <ul className="project-summary">
+                {project.summary.map((point) => <li key={point}>{point}</li>)}
+              </ul>
               <div className="project-block">
                 <span>Problem statement</span>
                 <p>{project.problem}</p>

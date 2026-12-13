@@ -1,6 +1,6 @@
 export interface Project {
   title: string
-  summary: string
+  summary: string[]
   problem: string
   techStack: string[]
   repoUrl: string | null
@@ -47,8 +47,9 @@ export const skillGroups = [
 export const projects: Project[] = [
   {
     title: 'Olist E-commerce Analytics',
-    summary:
+    summary: [
       'Exploring order, customer, product, seller, payment and review data to understand e-commerce performance.',
+    ],
     problem:
       'Understand how orders, delivery activity, customer behaviour and product categories contribute to e-commerce performance.',
     techStack: ['SQL', 'Python', 'Power BI'],
@@ -58,8 +59,13 @@ export const projects: Project[] = [
   },
   {
     title: 'Customer Shopping Behaviour',
-    summary:
-      'Analyzed 3,900 customer transactions to identify loyalty, purchase patterns, revenue contribution, and category-level business insights.',
+    summary: [
+      'Cleaned, validated and transformed 3,900 transaction records with 18 fields in Pandas, fixing missing and inconsistent values to build a reporting-ready dataset.',
+      'Segmented customers into New, Returning and Loyal tiers with SQL; 80% (3,116 of 3,900) were Loyal.',
+      'Performed revenue analysis by category, age group and subscription status; found non-subscribers drove 73% ($170K of $233K) of revenue.',
+      'Built an interactive Power BI dashboard to track key KPIs.',
+      'Prepared a report with five data-driven recommendations in plain language for non-technical stakeholders.',
+    ],
     problem:
       'Identify factors that influence repeat purchases, customer loyalty, and buying decisions across customer segments and product categories.',
     techStack: ['Python', 'Pandas', 'SQL', 'MySQL', 'Power BI'],
@@ -69,8 +75,9 @@ export const projects: Project[] = [
   },
   {
     title: 'Blinkit Enterprise Analytics',
-    summary:
+    summary: [
       'A simulated enterprise analytics case for defining requirements, KPIs and reporting views.',
+    ],
     problem:
       'Define a reporting model for operational and sales performance using clearly labelled simulated assumptions.',
     techStack: ['Excel', 'SQL', 'Power BI'],
@@ -80,8 +87,12 @@ export const projects: Project[] = [
   },
   {
     title: 'CampusResolve – Full-Stack Grievance Redressal Platform',
-    summary:
-      'A web-based grievance management platform with department routing, ticket tracking, dashboards, and feedback.',
+    summary: [
+      'Built and deployed a web platform at Techno India University that moved college grievance handling online for students and administrators.',
+      'Designed the MongoDB data model for tickets, comments, audit logs and uploads with a six-stage ticket lifecycle and routing across six departments.',
+      'Added ticket progress dashboards and a 1–5 star rating after resolution to track resolution progress and service quality KPIs.',
+      'Wrote the requirement document and spec.md.',
+    ],
     problem:
       'Manual grievance handling lacks transparency and makes ticket tracking, department coordination, and resolution monitoring difficult.',
     techStack: ['MongoDB', 'Express', 'React', 'Node.js'],
