@@ -331,8 +331,8 @@ button, a { -webkit-tap-highlight-color: transparent; }
 .status-in-progress { color: #ffc778; background: rgba(255,199,120,.09); border: 1px solid rgba(255,199,120,.18); }
 .status-completed { color: #72dfb1; background: rgba(114,223,177,.09); border: 1px solid rgba(114,223,177,.18); }
 .project-card h3 { margin: 18px 0 10px; font-size: 1.35rem; }
-.project-summary { color: #aab7ca; line-height: 1.55; margin: 14px 0 0; padding-left: 18px; }
-.project-summary li { margin-bottom: 8px; }
+.project-summary { list-style: disc; list-style-position: outside; color: #aab7ca; line-height: 1.55; margin: 14px 0 0; padding-left: 18px; }
+.project-summary li { display: list-item; list-style-type: disc; margin-bottom: 8px; }
 .project-summary li:last-child { margin-bottom: 0; }
 .project-block { border-top: 1px solid rgba(255,255,255,.07); padding-top: 14px; margin-top: 10px; }
 .project-block span { color: #dfeafa; font-size: .78rem; font-weight: 800; }
