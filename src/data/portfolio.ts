@@ -63,6 +63,21 @@ export const projects: Project[] = [
   },
 
   {
+    title: 'Hospital Emergency Room Analytics Dashboard',
+    summary: [
+      'Developed an interactive dashboard analyzing 952 ER records and 479 filtered patient records across admissions, referrals, demographics, wait times, and satisfaction.',
+      'Identified operational bottlenecks affecting 57% of patients and presented data-driven process and staffing recommendations through an executive dashboard and analytical report.',
+    ],
+    problem:
+      'The hospital management lacked clear insights into patient waiting times, admission patterns, and operational bottlenecks in the emergency room This made it difficult to identify delays, monitor patient satisfaction, and allocate resources effectively.',
+    techStack: ["Microsoft Excel","Power Pivot","Pivot Tables","Pivot Charts","Microsoft PowerPoint"],
+    repoUrl: 'https://github.com/Vivek-kumar-027/Hospital_Data_Management_Dashboard_using_Excel',
+    liveUrl: null,
+    demoUrl: null,
+  },
+
+
+  {
     title: 'CampusResolve – Full-Stack Grievance Redressal Platform(Final year project)',
     summary: [
       'Built and deployed a web platform at Techno India University that moved college grievance handling online for students and administrators.',
@@ -78,31 +93,8 @@ export const projects: Project[] = [
     demoUrl: null,
   },
 
-  {
-    title: 'Olist E-commerce Analytics',
-    summary: [
-      'Exploring order, customer, product, seller, payment and review data to understand e-commerce performance.',
-    ],
-    problem:
-      'Understand how orders, delivery activity, customer behaviour and product categories contribute to e-commerce performance.',
-    techStack: ['SQL', 'Python', 'Power BI'],
-    repoUrl: null,
-    liveUrl: null,
-    demoUrl: null,
-  },
   
-  {
-    title: 'Blinkit Enterprise Analytics',
-    summary: [
-      'A simulated enterprise analytics case for defining requirements, KPIs and reporting views.',
-    ],
-    problem:
-      'Define a reporting model for operational and sales performance using clearly labelled simulated assumptions.',
-    techStack: ['Excel', 'SQL', 'Power BI'],
-    repoUrl: null,
-    liveUrl: null,
-    demoUrl: null,
-  },
+  
  
 ]
 
@@ -112,4 +104,16 @@ export const education = [
     title: 'Bachelor of Computer Applications (BCA)',
     place: 'completed in 2026 with CGPA of 7.48',
   },
+
+  {
+  period: '2020 – 2022',
+  title: 'Higher Secondary (12th) – PCM State Board (JAC)',
+  place: 'Completed in 2022 with 80% overall and 96/100 in Mathematics',
+  },
+
+  {
+  period: '2019 – 2020',
+  title: 'Secondary Education (10th) CBSE',
+  place: 'Completed in 2020 with 70% overall and 77/100 in Mathematics',
+},
 ]
