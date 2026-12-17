@@ -3,6 +3,7 @@ export interface Project {
   summary: string[]
   problem: string
   techStack: string[]
+  imageUrl?: string
   repoUrl: string | null
   liveUrl: string | null
   demoUrl: string | null
@@ -45,6 +46,23 @@ export const skillGroups = [
 ]
 
 export const projects: Project[] = [
+  {
+    title: 'Swiggy Sales Analysis Dashboard',
+    summary: [
+      'Analyzed 197,430 Swiggy order records across 28 states and 28 cities to create a reporting-ready Excel dataset.',
+      'Built KPI cards and interactive charts for sales, orders, average order value, ratings, monthly trends, regional performance, and restaurant rankings.',
+      'Compared Veg and Non-Veg demand and identified weekday, city, quarter, and restaurant patterns for practical business decisions.',
+      'Cleaned and validated the source data, added time fields, and documented data quality limitations and key recommendations.',
+    ],
+    problem:
+      'Business stakeholders needed a consolidated, interactive view of Swiggy sales performance instead of reviewing separate worksheets manually.',
+    techStack: ['Microsoft Excel', 'Pivot Tables', 'Pivot Charts', 'Slicers', 'Data Analysis'],
+    imageUrl: '/assets/swiggy-sales-dashboard.png',
+    repoUrl: 'https://github.com/Vivek-kumar-027/Sales-sweegy-excel-project',
+    liveUrl: null,
+    demoUrl: null,
+  },
+
   {
     title: 'Customer Shopping Behaviour Analysis',
     summary: [

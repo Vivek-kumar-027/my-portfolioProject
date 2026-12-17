@@ -21,4 +21,13 @@ describe('portfolio', () => {
     expect(screen.getByRole('heading', { name: /Hi, I’m Vivek Kumar/i })).toBeInTheDocument()
     expect(screen.getByRole('link', { name: /View Projects/i })).toHaveAttribute('href', '#projects')
   })
+
+  it('shows the Swiggy sales project with a GitHub link', () => {
+    render(<App />)
+    expect(screen.getByRole('heading', { name: 'Swiggy Sales Analysis Dashboard' })).toBeInTheDocument()
+    expect(screen.getByAltText('Swiggy Sales Analysis Dashboard dashboard preview')).toBeInTheDocument()
+    expect(screen.getAllByRole('link', { name: /GitHub/i }).some((link) =>
+      link.getAttribute('href') === 'https://github.com/Vivek-kumar-027/Sales-sweegy-excel-project',
+    )).toBe(true)
+  })
 })

@@ -219,6 +219,12 @@ function ProjectsSection() {
               viewport={{ once: true, amount: 0.2 }}
               transition={{ duration: 0.65, delay: index * 0.1 }}
             >
+              {project.imageUrl && (
+                <div className="project-visual project-visual-image">
+                  <img src={project.imageUrl} alt={`${project.title} dashboard preview`} />
+                  <span className="dashboard-preview-label">Dashboard preview</span>
+                </div>
+              )}
               <h3>{project.title}</h3>
               <div className="tool-list" aria-label="Tech stack">
                 {project.techStack.map((tool) => <span key={tool}>{tool}</span>)}
